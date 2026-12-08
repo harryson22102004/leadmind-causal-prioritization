@@ -94,4 +94,4 @@ def qini_area(curve: pd.DataFrame) -> float:
         raise ValueError("curve must contain fraction_targeted and incremental_gain")
     x = np.r_[0.0, curve.fraction_targeted.to_numpy(dtype=float)]
     y = np.r_[0.0, curve.incremental_gain.to_numpy(dtype=float)]
-    return float(np.trapezoid(y, x) / max(len(curve), 1))
+    area = np.sum((y[:-1] + y[1:]) * np.diff(x) / 2.0)\n    return float(area / max(len(curve), 1))
